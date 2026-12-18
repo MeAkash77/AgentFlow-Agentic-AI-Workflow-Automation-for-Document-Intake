@@ -1,0 +1,79 @@
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environment
+.env
+*.env.local
+
+# Data directory (pipeline bins + archive)
+data/
+# ...but not Dojo's package data in the vendored fallback (extraction_status.json,
+# ml_contract.json, alignment_gaps.json).
+!vendor/llm-dojo-scoring/src/llm_dojo_scoring/schemas/data/
+!vendor/llm-dojo-scoring/src/llm_dojo_scoring/ml/data/
+!vendor/llm-dojo-scoring/src/llm_dojo_scoring/prompts/data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+# Cascade plans, JUnit, coverage and stage timing artifacts
+test-results/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.log
+.ipynb_checkpoints/
+.pytest_cache
+
+# Environment / runtime
+.venv/
+venv/
+node_modules/
+
+# Docker volumes
+docker/volumes/
+
+# Langfuse
+langfuse_data/
+
+# LegalBench suite derived artifacts (regenerated on demand)
+src/legalbench/reports/
+
+# docmd local docs-site build output (npx @docmd/core build)
+/site/
+
+# Stale pre-restructure paths (defensive)
+/legalbench/
+
+# graphify knowledge-graph build artifacts (KANBAN-065 follow-on; rebuild with `graphify .`)
+graphify-out/
+
+# Claude Code local overrides
+.claude/settings.local.json
+
+# PR evidence captured locally (screenshots, recordings); published via the pr-evidence branch
+.evidence/
+
+# Autoresearch loop state (per-machine iteration logs and dashboards)
+experiments/autoresearch/state/
+
+# Ground-truth label workbooks hold the full corpus text: private, never tracked
+*.xlsx
+*_texts/
